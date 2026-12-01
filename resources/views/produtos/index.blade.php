@@ -8,7 +8,7 @@
 
     <table>
         <tr>
-            <th>Nome</th><th>Tipo</th><th>Preço</th><th>Estoque</th>
+            <th>Nome</th><th>Tipo</th><th>Preço</th><th>Estoque</th><th>Ações</th>
         </tr>
         @forelse ($produtos as $produto)
             <tr>
@@ -22,9 +22,18 @@
                         {{ $produto->estoque }}
                     @endif
                 </td>
+                <td>
+                    <a href="{{ route('produtos.edit', $produto) }}">Editar</a>
+                    <form method="POST" action="{{ route('produtos.destroy', $produto) }}"
+                          onsubmit="return confirm('Excluir {{ $produto->nome }}?')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="botao-perigo">Excluir</button>
+                    </form>
+                </td>
             </tr>
         @empty
-            <tr><td colspan="4">Nenhum produto cadastrado.</td></tr>
+            <tr><td colspan="5">Nenhum produto cadastrado.</td></tr>
         @endforelse
     </table>
 @endsection

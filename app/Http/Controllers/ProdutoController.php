@@ -18,14 +18,12 @@ class ProdutoController extends Controller
 
     }
 
-    
-
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-          return view('produtos.create');
+        return view('produtos.create');
 
     }
 
@@ -39,19 +37,19 @@ class ProdutoController extends Controller
         $produto = Produto::create($dados);   // INSERT INTO produtos ...
 
         return redirect()->route('produtos.index')
-        ->with('sucesso', "Produto {$produto->nome} cadastrado!");
+            ->with('sucesso', "Produto {$produto->nome} cadastrado!");
     }
 
     private function regras(): array
-{
-    return [
-        'nome' => 'required|min:3|max:100',
-        'tipo' => 'required|in:peso,unidade',
-        'preco' => 'required|numeric|min:0.01|max:999999.99',
-        'estoque' => 'required|integer|min:0',
-        'descricao' => 'nullable|max:500',
-    ];
-}
+    {
+        return [
+            'nome' => 'required|min:3|max:100',
+            'tipo' => 'required|in:peso,unidade',
+            'preco' => 'required|numeric|min:0.01|max:999999.99',
+            'estoque' => 'required|integer|min:0',
+            'descricao' => 'nullable|max:500',
+        ];
+    }
 
     /**
      * Display the specified resource.
@@ -67,7 +65,8 @@ class ProdutoController extends Controller
      */
     public function edit(Produto $produto)
     {
-        //
+        return view('produtos.edit', ['produto' => $produto]);
+
     }
 
     /**
@@ -75,7 +74,12 @@ class ProdutoController extends Controller
      */
     public function update(Request $request, Produto $produto)
     {
-        //
+        $dados = $request->validate($this->regras());
+
+        $produto->update($dados);   // UPDATE produtos SET ... WHERE id = ?
+
+        return redirect()->route('produtos.show', $produto)
+            ->with('sucesso', "Produto {$produto->nome} atualizado!");
     }
 
     /**
@@ -83,6 +87,10 @@ class ProdutoController extends Controller
      */
     public function destroy(Produto $produto)
     {
-        //
+        $nome = $produto->nome;
+        $produto->delete();   // DELETE FROM produtos WHERE id = ?
+
+        return redirect()->route('produtos.index')
+            ->with('sucesso', "Produto {$nome} excluído!");
     }
 }
