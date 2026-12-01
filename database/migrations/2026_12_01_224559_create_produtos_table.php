@@ -18,7 +18,6 @@ return new class extends Migration
             $table->decimal('preco', 8, 2);
             $table->unsignedBigInteger('estoque')->default(0);
             $table->text('descricao')->nullable();
-            $table->boolean('organico');
             $table->timestamps();
         });
     }
