@@ -25,7 +25,8 @@ class ProdutoController extends Controller
      */
     public function create()
     {
-        //
+          return view('produtos.create');
+
     }
 
     /**
@@ -33,8 +34,24 @@ class ProdutoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $dados = $request->validate($this->regras());
+
+        $produto = Produto::create($dados);   // INSERT INTO produtos ...
+
+        return redirect()->route('produtos.index')
+        ->with('sucesso', "Produto {$produto->nome} cadastrado!");
     }
+
+    private function regras(): array
+{
+    return [
+        'nome' => 'required|min:3|max:100',
+        'tipo' => 'required|in:peso,unidade',
+        'preco' => 'required|numeric|min:0.01|max:999999.99',
+        'estoque' => 'required|integer|min:0',
+        'descricao' => 'nullable|max:500',
+    ];
+}
 
     /**
      * Display the specified resource.
